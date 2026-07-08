@@ -78,10 +78,13 @@ const Navbar = () => {
                         <Link to='/about' onClick={Menuclk} className='text-lg text-center rounded bg-gray-50 py-2'>About</Link>
                         <Link to='/contact' onClick={Menuclk} className='text-lg text-center rounded bg-gray-50 py-2'>Contact</Link>
                     </div>
+                    {user ? <div className='w-full flex justify-center mb-3'>
+                        <p className='font-semibold text-gray-800 '>Hello, {user.email}</p>
+                    </div> : ''}
                     <div className='md:hidden lg:hidden flex justify-center gap-4'>
                         {!user ? <Link onClick={Menuclk} className='bg-black text-white px-5 py-3 rounded-lg font-medium hover:bg-gray-800 transition-all duration-300 cursor-pointer flex  gap-2' to='/auth'><UserPlus /> Signup</Link> :
                             <Link onClick={Menuclk} className='bg-black text-white px-5 py-3 rounded-lg font-medium hover:bg-gray-800 transition-all duration-300 cursor-pointer flex  gap-2' onClick={logout}><LogOut /> Logout</Link>}
-                        <Link onClick={Menuclk} className='bg-gray-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-black transition-all duration-300 cursor-pointer flex gap-2' to={'/checkout'}><ShoppingCart /> Cart</Link>
+                        <Link onClick={Menuclk} className='bg-gray-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-black transition-all duration-300 cursor-pointer items-center flex gap-2' to={'/checkout'}><ShoppingCart /> Cart</Link>
                     </div>
                 </div>
             </div>
